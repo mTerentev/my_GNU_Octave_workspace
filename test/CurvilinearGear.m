@@ -159,9 +159,9 @@ while true
 
   ind = find(mask, 1, "last");
 
-  if ind - k > 20
+  if ind - k > 5
 
-  for j = ind-20 : ind
+  for j = ind-5 : ind
     if j > q-2 || j <= 0 break; endif  
     if isIntersecting(points(:,k),points(:,k+1),points(:,j),points(:,j+1))
       filtered_points(:,l) = points(:,k);
@@ -193,11 +193,12 @@ plot(filtered_points(1,:), filtered_points(2,:), "color", "red", "linewidth", 3)
 waitfor(gcf);
 drawnow;
 
-gear = [];
-for i=1:n
-  gear = [gear, Rot(2*pi/n*i)*filtered_points(:,:,:)];
-endfor
+% gear = [];
+% for i=1:n
+%   gear = [gear, Rot(2*pi/n*i)*filtered_points(:,:,:)];
+% endfor
 
-gear = [gear, gear(:,1)];
+% gear = [gear, gear(:,1)];
+gear = filtered_points;
 
 endfunction
