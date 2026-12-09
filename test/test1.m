@@ -1,6 +1,6 @@
 pkg load ocl;
 
-C=0.2;
+C=0.3;
 
 R = 1;
 ro = 1.7;
@@ -33,15 +33,19 @@ Rot = @(alp) reshape([
     reshape(sin(alp),1,1,s(alp)), reshape(cos(alp),1,1,s(alp));
   ],2,2,s(alp));
 
+K = sqrt(1+C^2)/C/(1+exp(2*pi*C));
 S = @(alp) K*(exp(C*alp)-1);
+S(2*pi)
 
 rack = @(t) [reshape(ftooth(abs(t-2-2*floor(t/2-0.5))),1,s(t)); reshape(t,1,s(t))];
-rack1 = @(t) rack(t/S(2*pi)*2*n)/2/n*S(2*pi);
+plot(rack([-1:0.1:1])(1,:),rack([-1:0.1:1])(2,:));
+rack1 = @(t) rack(t/S(2*pi)*n*2)*S(2*pi)/2/n;
+plot(rack1([0:0.01:S(2*pi)])(1,:),rack1([0:0.01:S(2*pi)])(2,:));
 rack2 = @(t) [-rack1(t)(1,:); rack1(t)(2,:)];
 
 
-u_res = 1000;
-v_res = 1000;
+u_res = 10000;
+v_res = 10000;
 
 
 
@@ -49,19 +53,19 @@ v_res = 1000;
 % tr_y = @(t) -(t.*R + t.*t.*R./10);
 % tr_rot = @(t) t;
 
-K = sqrt(1+C^2)/C/(1+exp(2*pi*C));
 
-r = @(alp) e.^(C*alp)/(1+e.^(2*pi*C));
+
+r = @(alp) exp(C*alp)/(1+exp(2*pi*C));
 
 Alp = @(S) log(S/K+1)/C;
 
 
-tr_rot = @(t) t+0.02;
+
 % tr_rot = @(t) zeros(size(t));
 
-tr_x = @(t) r(t).*cos(t)-(r(t)-S(t)).*sin(t);
-tr_y = @(t) r(t).*sin(t)+(r(t)-S(t)).*cos(t);
-
+tr_x = @(t) cos(t).*r(t) - sin(t).*(-S(t));
+tr_y = @(t) sin(t).*r(t) + cos(t).*(-S(t));
+tr_rot = @(t) t;
 
 transform = {tr_x, tr_y, tr_rot};
 

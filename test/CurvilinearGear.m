@@ -159,7 +159,7 @@ while true
 
   ind = find(mask, 1, "last");
 
-  if ind - k > 5
+  % if ind - k > 5
 
   for j = ind-5 : ind
     if j > q-2 || j <= 0 break; endif  
@@ -173,7 +173,7 @@ while true
     endif
   endfor
 
-  endif
+  % endif
   filtered_points(:,l) = points(:,k);
   l++;
   k++;
